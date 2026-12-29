@@ -1,18 +1,18 @@
 build:
   variants:
-    - tag: 15.1-xlibre
+    - tag: 15.2-xlibre
       containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         X11_FLAVOR: xlibre
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-xorg
+    - tag: 15.2-xorg
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         X11_FLAVOR: xorg
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]

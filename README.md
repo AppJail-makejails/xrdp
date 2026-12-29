@@ -20,7 +20,7 @@ $ appjail oci run -Pd \
     -o nat \
     -o expose=3389 \ # Optional, allow external hosts
     -o fstab="/var/appjail-volumes/xrdp/data /usr/local/etc/xrdp <pseudofs>" \
-    ghcr.io/appjail-makejails/xrdp:15.1-${X11_FLAVOR} xrdp
+    ghcr.io/appjail-makejails/xrdp:15.2-${X11_FLAVOR} xrdp
 $ echo xrdp | appjail cmd jexec xrdp pw useradd -n xrdp -m -h 0
 ...
 $ appjail jail list -j xrdp name network_ip4
@@ -51,7 +51,7 @@ After logging in to the Xrdp instance with our credentials (user `xrdp`, passwor
 That's fine for demonstration purposes, but it doesn't meet our needs. We might want to install a full desktop environment with applications like MPV and LibreWolf and securely create a default user. To do this, we need to create a new OCI image based on this one.
 
 ```dockerfile
-ARG FREEBSD_RELEASE=15.1
+ARG FREEBSD_RELEASE=15.2
 ARG X11_FLAVOR=xlibre
 
 FROM ghcr.io/appjail-makejails/xrdp:${FREEBSD_RELEASE}-${X11_FLAVOR}
@@ -114,19 +114,19 @@ $ appjail oci run -Pd \
 ```yaml
 build:
   variants:
-    - tag: 15.1-xlibre
+    - tag: 15.2-xlibre
       containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         X11_FLAVOR: xlibre
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-xorg
+    - tag: 15.2-xorg
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         X11_FLAVOR: xorg
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
